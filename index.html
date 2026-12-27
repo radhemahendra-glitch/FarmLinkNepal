@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmLinkNepal | किसानदेखि बजारसम्म</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Noto Sans Devanagari", sans-serif;
+    background: #fffaf2;
+    color: #231d3d;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #0b6e75;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #c7254e;
+}
+
+.nav-btn, .primary-btn {
+    background: #0b6e75;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: #fff3d6;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.tag {
+    color: #0b6e75;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.3;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #0b6e75;
+}
+
+.hero-content > p {
+    color: #66736a;
+    max-width: 520px;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primary-btn {
+    display: inline-block;
+}
+
+.secondary-btn {
+    padding: 11px 20px;
+    border: 1px solid #0b6e75;
+    border-radius: 7px;
+    color: #0b6e75;
+    font-weight: bold;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 480px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 35px;
+}
+
+.stats h2 {
+    font-size: 25px;
+}
+
+.stats p {
+    color: #66736a;
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.section, .join-section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading span {
+    color: #0b6e75;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #778078;
+}
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.available {
+    color: #0b6e75;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-info h3 {
+    margin: 10px 0 4px;
+}
+
+.product-info p {
+    color: #888;
+    font-size: 14px;
+}
+
+.product-info h2 {
+    color: #0b6e75;
+    margin: 12px 0;
+}
+
+.product-info small {
+    font-size: 13px;
+    color: #888;
+}
+
+.product-btn {
+    display: block;
+    text-align: center;
+    background: #e0f4f3;
+    color: #0b6e75;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.product-btn:hover {
+    background: #0b6e75;
+    color: white;
+}
+
+.demo-note {
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* ROLE CARDS */
+
+.join-section {
+    background: #fff3d6;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.role-card {
+    padding: 30px 20px;
+    text-align: center;
+    background: white;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+}
+
+.role-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.role-card h3 {
+    margin-bottom: 10px;
+}
+
+.role-card p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.role-card strong {
+    color: #0b6e75;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 15px;
+    background: #241852;
+    color: white;
+    text-align: center;
+}
+
+footer h2 {
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #d9d2f0;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons, .stats {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .product-grid, .role-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-btn {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .hero, .section, .join-section {
+        padding: 45px 5%;
+    }
+
+    .hero-image img {
+        height: 240px;
+    }
+
+    .product-grid, .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* Low-end devices, accessibility */
+input, select, textarea { font: inherit; font-size: 16px; max-width: 100%; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid #e59b00; outline-offset: 2px; }
+@media (max-width: 550px) { .navbar { position: static; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Colour accents */
+.navbar { border-bottom: 4px solid #f4a51c; }
+.nav-btn, .primary-btn, .submit-btn { background: #c7254e; }
+.role-card { border-top: 6px solid #0b6e75; }
+.role-card:nth-child(2) { border-top-color: #c7254e; }
+.role-card:nth-child(3) { border-top-color: #f4a51c; }
+.customer-stat, .shop-stat { border-left: 6px solid #f4a51c; }
+/* Cartoon guide */
+.guide { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 30px; }
+.guide svg { width: 130px; flex: none; }
+.bubble { background: #fff; border: 3px solid #31206b; border-radius: 18px 18px 18px 2px; padding: 14px 18px; flex: 1; max-width: 520px; }
+.bubble button { margin-top: 10px; padding: 9px 18px; border: 0; border-radius: 20px; background: #f4a51c; color: #231d3d; font-weight: bold; cursor: pointer; }
+.eyes { animation: blink 4s infinite; transform-origin: 60px 54px; }
+@keyframes blink { 96% { transform: scaleY(.1); } }
+@media (max-width: 550px) { .guide svg { width: 90px; } }
+@media (prefers-reduced-motion: reduce) { .eyes { animation: none; } }
+/* Cart */
+.cart-open { position: fixed; right: 16px; bottom: 16px; z-index: 200; }
+.cart-open, .cart-add, .order-go, .cart-close, .cart-remove { border: 0; border-radius: 8px; padding: 10px 14px; font-weight: bold; cursor: pointer; }
+.cart-open, .cart-add { background: #f4a51c; color: #231d3d; }
+.order-go { background: #c7254e; color: #fff; }
+.cart-controls { display: grid; gap: 8px; margin-top: 10px; }
+.cart-controls input, .cart-box input { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 8px; margin-bottom: 8px; }
+.cart-panel { position: fixed; inset: 0; background: #0008; z-index: 300; overflow: auto; padding: 16px; }
+.cart-panel[hidden] { display: none; }
+.cart-box { background: #fffaf2; max-width: 500px; margin: auto; padding: 20px; border-radius: 14px; }
+.cart-row { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0; }
+footer { padding-bottom: 80px; }
+
+/* App-style navigation and polish */
+body{background:linear-gradient(180deg,#fff3d6,#fffaf2 420px);min-height:100vh}
+.navbar{background:#31206b;color:#fff;border-bottom:4px solid #f4a51c;padding:10px 4%;gap:10px;flex-wrap:wrap;position:static;box-shadow:none;min-height:0}
+.navbar .logo{color:#fff}
+.navbar nav{order:3;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.navbar nav a{padding:9px 14px;border-radius:30px;background:#ffffff1f;color:#fff;font-size:14px}
+.navbar nav a:hover,.navbar nav a[aria-current]{background:#f4a51c;color:#231d3d}
+.back{border:2px solid #fff;background:none;color:#fff;border-radius:30px;padding:7px 14px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(130deg,#fff3d6,#ffe0e8 55%,#d9f3f1)}
+.panel,.shop-panel,.customer-search,.product-card,.customer-card,.market-card{border:2px solid #eadfc4;border-radius:16px}
+button,.primary-btn,.secondary-btn{min-height:44px}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e75">
+<link rel="icon" href="logo.png">
+<style>.navbar nav{display:flex}</style>
+</head>
+<body>
+
+<header class="navbar"><button type="button" class="back" onclick="history.length>1?history.back():location.href='index.html'">← पछाडि</button><a href="index.html" class="logo">🌱 FarmLinkNepal</a><nav><a href="index.html" aria-current="page">🏠 Home</a><a href="products.html">🥬 Products</a><a href="farmer.html">👨‍🌾 Farmer</a><a href="shopkeeper.html">🏪 Shopkeeper</a><a href="customer.html">🛒 Customer</a></nav></header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">🌾 Nepal's Digital Agriculture Marketplace</span>
+
+        <h1>
+            किसानदेखि बजारसम्म,<br>
+            <span>सीधा सम्बन्ध!</span>
+        </h1>
+
+        <p>
+            अब किसानले आफ्नो उत्पादन सीधै बजारसम्म पुर्‍याउन सक्छन्।
+            किसान, पसले र ग्राहकलाई एउटै डिजिटल प्लेटफर्ममा जोडौँ।
+        </p>
+
+        <div class="hero-buttons">
+            <a href="products.html" class="primary-btn">
+                तरकारी हेर्नुहोस् →
+            </a>
+
+            <a href="farmer.html" class="secondary-btn">
+                किसानको रूपमा जोडिनुहोस्
+            </a>
+        </div>
+
+        <div class="stats">
+            <div>
+                <h2>🌱</h2>
+                <p>किसान</p>
+            </div>
+            <div>
+                <h2>🏪</h2>
+                <p>पसले</p>
+            </div>
+            <div>
+                <h2>🛒</h2>
+                <p>ग्राहक</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="tomato.jpg" alt="Fresh vegetables">
+    </div>
+</section>
+
+<section class="section">
+<div class="section-heading"><h2>आजका ताजा उत्पादनहरू</h2><p>किसान र पसलेले भर्खरै राखेका सामान</p></div>
+<div class="product-grid" id="homeGrid"></div>
+</section>
+
+<section class="join-section">
+    <div class="section-heading">
+        <span>JOIN FARMLINKNEPAL</span>
+        <h2>तपाईं कुन रूपमा जोडिन चाहनुहुन्छ?</h2>
+        <p>आफ्नो आवश्यकता अनुसार भूमिका छान्नुहोस्।</p>
+    </div>
+
+    <div class="role-grid">
+
+        <a href="farmer.html" class="role-card">
+            <div class="role-icon">👨‍🌾</div>
+            <h3>म किसान हुँ</h3>
+            <p>आफ्नो उत्पादन बजारमा बिक्री गर्नुहोस्।</p>
+            <strong>Join as Farmer →</strong>
+        </a>
+
+        <a href="shopkeeper.html" class="role-card">
+            <div class="role-icon">🏪</div>
+            <h3>म पसले हुँ</h3>
+            <p>किसानबाट सीधै कृषि उत्पादन खोज्नुहोस्।</p>
+            <strong>Join as Shopkeeper →</strong>
+        </a>
+
+        <a href="customer.html" class="role-card">
+            <div class="role-icon">🛒</div>
+            <h3>म ग्राहक हुँ</h3>
+            <p>ताजा तरकारी र कृषि उत्पादन खोज्नुहोस्।</p>
+            <strong>Join as Customer →</strong>
+        </a>
+
+    </div>
+</section>
+
+<section class="section" id="developer" style="text-align:center">
+<h2>👨‍💻 Developer</h2>
+<img src="developer.jpg" alt="FarmLinkNepal का developer" loading="lazy" width="220" style="height:auto;border-radius:20px;border:5px solid #f4a51c;margin:18px auto;display:block">
+<p><strong>FarmLinkNepal का Developer</strong></p>
+<p>किसान र बजारलाई जोड्ने उद्देश्यले यो website बनाइएको हो।</p>
+</section>
+
+<footer>
+    <h2>🌱 FarmLinkNepal</h2>
+    <p>किसानको मेहनत, बजारको पहुँच।</p>
+    <p>© 2026 FarmLinkNepal. All rights reserved.</p>
+</footer>
+
+
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script>
+// Cart: saved in this browser, order sent to each farmer on WhatsApp
+(function () {
+    const KEY = "farmlink_cart";
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+    function el(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+    }
+    function button(text, cls, fn) {
+        const b = el("button", cls, text);
+        b.type = "button";
+        b.addEventListener("click", fn);
+        return b;
+    }
+    const open = button("", "cart-open", function () { panel.hidden = false; draw(); });
+    const panel = el("div", "cart-panel");
+    panel.hidden = true;
+    const box = el("div", "cart-box");
+    const list = el("div");
+    const who = el("input"); who.placeholder = "तपाईंको नाम";
+    const where = el("input"); where.placeholder = "डेलिभरी ठेगाना";
+    box.append(button("बन्द गर्नुहोस् ✕", "cart-close", function () { panel.hidden = true; }),
+        el("h2", "", "🛒 मेरो कार्ट"), who, where, list);
+    panel.append(box);
+    document.body.append(open, panel);
+    function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
+        open.textContent = "🛒 कार्ट (" + cart.length + ")";
+    }
+    function order(phone, items) {
+        if (!who.value.trim() || !where.value.trim()) { alert("नाम र ठेगाना लेख्नुहोस्।"); return; }
+        let total = 0;
+        const lines = items.map(function (i) {
+            total += i.kg * i.price;
+            return i.name + ": " + i.kg + " केजी × रु. " + i.price;
+        });
+        const msg = "FarmLinkNepal अर्डर\n\n" + lines.join("\n") + "\n\nजम्मा: रु. " + total +
+            "\nनाम: " + who.value.trim() + "\nठेगाना: " + where.value.trim() +
+            "\nभुक्तानी: सामान पाएपछि नगद";
+        window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+    function draw() {
+        list.textContent = "";
+        if (!cart.length) { list.append(el("p", "", "कार्ट खाली छ। सामान थप्नुहोस्।")); return; }
+        const groups = {};
+        cart.forEach(function (i) { (groups[i.phone] = groups[i.phone] || []).push(i); });
+        Object.keys(groups).forEach(function (phone) {
+            const items = groups[phone];
+            list.append(el("h3", "", "👨‍🌾 " + items[0].farmer));
+            let total = 0;
+            items.forEach(function (i) {
+                total += i.kg * i.price;
+                const row = el("div", "cart-row");
+                row.append(el("span", "", i.name + " — " + i.kg + " केजी — रु. " + i.kg * i.price),
+                    button("हटाउनुहोस्", "cart-remove", function () {
+                        cart.splice(cart.indexOf(i), 1); save(); draw();
+                    }));
+                list.append(row);
+            });
+            list.append(el("p", "", "जम्मा: रु. " + total),
+                button("WhatsApp बाट अर्डर पठाउनुहोस्", "order-go", function () { order(phone, items); }));
+        });
+        list.append(el("p", "", "अर्डर पठाएपछि किसानको जवाफ कुर्नुहोस्।"));
+    }
+    window.cartControls = function (p) {
+        const wrap = el("div", "cart-controls");
+        const kg = el("input"); kg.type = "number"; kg.min = 1; kg.max = p.quantity; kg.value = 1;
+        kg.setAttribute("aria-label", "केजी");
+        function add() {
+            const n = Number(kg.value);
+            let phone = String(p.phone || "").replace(/\D/g, "");
+            if (phone.length === 10) phone = "977" + phone;
+            const old = cart.find(function (i) { return i.id === p.id; });
+            const sum = n + (old ? old.kg : 0);
+            if (!phone) { alert("किसानको नम्बर उपलब्ध छैन।"); return false; }
+            if (!Number.isInteger(n) || n < 1 || sum > Number(p.quantity)) {
+                alert("उपलब्ध मात्रा " + p.quantity + " केजी मात्र छ।"); return false;
+            }
+            if (old) old.kg = sum;
+            else cart.push({ id: p.id, name: p.name, farmer: p.farmer, phone: phone, price: Number(p.price), kg: n });
+            save();
+            return true;
+        }
+        wrap.append(kg,
+            button("कार्टमा हाल्नुहोस्", "cart-add", add),
+            button("अहिले किन्नुहोस्", "order-go", function () { if (add()) open.click(); }));
+        return wrap;
+    };
+    save();
+})();
+</script>
+<script>
+(function () {
+    function read(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch (e) { return []; } }
+    function draw() {
+        const grid = document.getElementById("homeGrid");
+        const all = read("farmlink_farmer_products").concat(read("farmlink_shop_products"))
+            .filter(p => Number(p.quantity) > 0).sort((a, b) => b.id - a.id);
+        grid.textContent = all.length ? "" : "अहिलेसम्म कुनै सामान राखिएको छैन। Farmer वा Shopkeeper page बाट थप्नुहोस्।";
+        all.forEach(function (p) {
+            const card = document.createElement("div"); card.className = "product-card";
+            const img = document.createElement("img"); img.loading = "lazy"; img.alt = p.name; img.src = p.image || "logo.png";
+            const info = document.createElement("div"); info.className = "product-info";
+            [["h3", p.name], ["p", (p.seller === "shop" ? "🏪 पसल: " : "👨‍🌾 किसान: ") + p.farmer],
+             ["p", "📍 " + p.location], ["h2", "रु. " + p.price + " / केजी"]].forEach(function (x) {
+                const n = document.createElement(x[0]); n.textContent = x[1]; info.append(n);
+            });
+            info.append(cartControls(p)); card.append(img, info); grid.append(card);
+        });
+    }
+    draw(); window.addEventListener("storage", draw); window.addEventListener("focus", draw);
+})();
+</script>
+</body>
+</html>

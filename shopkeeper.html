@@ -1,0 +1,1211 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shopkeeper Dashboard | FarmLinkNepal</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Noto Sans Devanagari", sans-serif;
+    background: #fffaf2;
+    color: #231d3d;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #0b6e75;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #c7254e;
+}
+
+.nav-btn, .primary-btn {
+    background: #0b6e75;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: #fff3d6;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.tag {
+    color: #0b6e75;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.3;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #0b6e75;
+}
+
+.hero-content > p {
+    color: #66736a;
+    max-width: 520px;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primary-btn {
+    display: inline-block;
+}
+
+.secondary-btn {
+    padding: 11px 20px;
+    border: 1px solid #0b6e75;
+    border-radius: 7px;
+    color: #0b6e75;
+    font-weight: bold;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 480px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 35px;
+}
+
+.stats h2 {
+    font-size: 25px;
+}
+
+.stats p {
+    color: #66736a;
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.section, .join-section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading span {
+    color: #0b6e75;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #778078;
+}
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.available {
+    color: #0b6e75;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-info h3 {
+    margin: 10px 0 4px;
+}
+
+.product-info p {
+    color: #888;
+    font-size: 14px;
+}
+
+.product-info h2 {
+    color: #0b6e75;
+    margin: 12px 0;
+}
+
+.product-info small {
+    font-size: 13px;
+    color: #888;
+}
+
+.product-btn {
+    display: block;
+    text-align: center;
+    background: #e0f4f3;
+    color: #0b6e75;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.product-btn:hover {
+    background: #0b6e75;
+    color: white;
+}
+
+.demo-note {
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* ROLE CARDS */
+
+.join-section {
+    background: #fff3d6;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.role-card {
+    padding: 30px 20px;
+    text-align: center;
+    background: white;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+}
+
+.role-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.role-card h3 {
+    margin-bottom: 10px;
+}
+
+.role-card p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.role-card strong {
+    color: #0b6e75;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 15px;
+    background: #241852;
+    color: white;
+    text-align: center;
+}
+
+footer h2 {
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #d9d2f0;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons, .stats {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .product-grid, .role-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-btn {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .hero, .section, .join-section {
+        padding: 45px 5%;
+    }
+
+    .hero-image img {
+        height: 240px;
+    }
+
+    .product-grid, .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* Low-end devices, accessibility */
+input, select, textarea { font: inherit; font-size: 16px; max-width: 100%; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid #e59b00; outline-offset: 2px; }
+@media (max-width: 550px) { .navbar { position: static; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Colour accents */
+.navbar { border-bottom: 4px solid #f4a51c; }
+.nav-btn, .primary-btn, .submit-btn { background: #c7254e; }
+.role-card { border-top: 6px solid #0b6e75; }
+.role-card:nth-child(2) { border-top-color: #c7254e; }
+.role-card:nth-child(3) { border-top-color: #f4a51c; }
+.customer-stat, .shop-stat { border-left: 6px solid #f4a51c; }
+/* Cartoon guide */
+.guide { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 30px; }
+.guide svg { width: 130px; flex: none; }
+.bubble { background: #fff; border: 3px solid #31206b; border-radius: 18px 18px 18px 2px; padding: 14px 18px; flex: 1; max-width: 520px; }
+.bubble button { margin-top: 10px; padding: 9px 18px; border: 0; border-radius: 20px; background: #f4a51c; color: #231d3d; font-weight: bold; cursor: pointer; }
+.eyes { animation: blink 4s infinite; transform-origin: 60px 54px; }
+@keyframes blink { 96% { transform: scaleY(.1); } }
+@media (max-width: 550px) { .guide svg { width: 90px; } }
+@media (prefers-reduced-motion: reduce) { .eyes { animation: none; } }
+/* Cart */
+.cart-open { position: fixed; right: 16px; bottom: 16px; z-index: 200; }
+.cart-open, .cart-add, .order-go, .cart-close, .cart-remove { border: 0; border-radius: 8px; padding: 10px 14px; font-weight: bold; cursor: pointer; }
+.cart-open, .cart-add { background: #f4a51c; color: #231d3d; }
+.order-go { background: #c7254e; color: #fff; }
+.cart-controls { display: grid; gap: 8px; margin-top: 10px; }
+.cart-controls input, .cart-box input { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 8px; margin-bottom: 8px; }
+.cart-panel { position: fixed; inset: 0; background: #0008; z-index: 300; overflow: auto; padding: 16px; }
+.cart-panel[hidden] { display: none; }
+.cart-box { background: #fffaf2; max-width: 500px; margin: auto; padding: 20px; border-radius: 14px; }
+.cart-row { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0; }
+footer { padding-bottom: 80px; }
+
+/* App-style navigation and polish */
+body{background:linear-gradient(180deg,#fff3d6,#fffaf2 420px);min-height:100vh}
+.navbar{background:#31206b;color:#fff;border-bottom:4px solid #f4a51c;padding:10px 4%;gap:10px;flex-wrap:wrap;position:static;box-shadow:none;min-height:0}
+.navbar .logo{color:#fff}
+.navbar nav{order:3;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.navbar nav a{padding:9px 14px;border-radius:30px;background:#ffffff1f;color:#fff;font-size:14px}
+.navbar nav a:hover,.navbar nav a[aria-current]{background:#f4a51c;color:#231d3d}
+.back{border:2px solid #fff;background:none;color:#fff;border-radius:30px;padding:7px 14px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(130deg,#fff3d6,#ffe0e8 55%,#d9f3f1)}
+.panel,.shop-panel,.customer-search,.product-card,.customer-card,.market-card{border:2px solid #eadfc4;border-radius:16px}
+button,.primary-btn,.secondary-btn{min-height:44px}
+</style>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+.shop-dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.shop-welcome {
+    background: linear-gradient(120deg,#31206b,#c7254e);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.shop-welcome h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.shop-welcome p {
+    color: #fff0f3;
+}
+
+.shop-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.shop-stat {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0000000c;
+}
+
+.shop-stat h2 {
+    color: #0b6e75;
+    font-size: 28px;
+}
+
+.shop-stat p {
+    color: #777;
+}
+
+.shop-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0000000c;
+    margin-bottom: 25px;
+}
+
+.shop-panel h2 {
+    margin-bottom: 18px;
+}
+
+.filter-area {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filter-area input,
+.filter-area select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    width: 100%;
+    background: white;
+    font-size: 14px;
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.market-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    transition: .3s;
+}
+
+.market-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #00000012;
+}
+
+.market-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.market-info {
+    padding: 18px;
+}
+
+.market-info h3 {
+    margin: 8px 0;
+}
+
+.market-info p {
+    font-size: 13px;
+    color: #777;
+    margin: 5px 0;
+}
+
+.market-price {
+    font-size: 22px;
+    color: #0b6e75;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.stock-badge {
+    background: #e0f4f3;
+    color: #0b6e75;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.contact-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #0b6e75;
+    color: white;
+    padding: 11px;
+    border-radius: 7px;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.contact-btn:hover {
+    background: #8f1736;
+}
+
+.empty-market {
+    text-align: center;
+    padding: 50px 15px;
+    color: #888;
+    grid-column: 1 / -1;
+}
+
+.empty-market h2 {
+    font-size: 40px;
+}
+
+.market-description {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    overflow-wrap: anywhere;
+}
+
+.shop-note {
+    color: #888;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+@media(max-width:850px) {
+    .market-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .shop-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .market-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-area {
+        grid-template-columns: 1fr;
+    }
+
+    .shop-welcome h1 {
+        font-size: 23px;
+    }
+}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e75">
+<link rel="icon" href="logo.png">
+<style>.navbar nav{display:flex}</style>
+</head>
+
+<body data-guide="shopkeeper">
+
+<header class="navbar"><button type="button" class="back" onclick="history.length>1?history.back():location.href='index.html'">← पछाडि</button><a href="index.html" class="logo">🌱 FarmLinkNepal</a><nav><a href="index.html">🏠 Home</a><a href="products.html">🥬 Products</a><a href="farmer.html">👨‍🌾 Farmer</a><a href="shopkeeper.html" aria-current="page">🏪 Shopkeeper</a><a href="customer.html">🛒 Customer</a></nav></header>
+
+
+<main class="shop-dashboard">
+
+    <section class="shop-welcome">
+
+        <h1>नमस्कार पसले दाइ/दिदी! 🏪</h1>
+
+        <p>
+            FarmLinkNepal मा स्वागत छ।
+            किसानबाट सीधै ताजा कृषि उत्पादन खोज्नुहोस्।
+        </p>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="shop-stats">
+
+        <div class="shop-stat">
+            <h2 id="totalProducts">0</h2>
+            <p>कुल उपलब्ध उत्पादन</p>
+        </div>
+
+        <div class="shop-stat">
+            <h2 id="totalFarmers">0</h2>
+            <p>उत्पादन राख्ने किसान</p>
+        </div>
+
+        <div class="shop-stat">
+            <h2 id="totalCategories">0</h2>
+            <p>उत्पादनका प्रकार</p>
+        </div>
+
+    </section>
+
+
+    <!-- MARKETPLACE -->
+
+    <section class="shop-panel">
+<h2>➕ पसलको सामान राख्नुहोस्</h2>
+<form id="shopForm" class="cart-controls">
+<input name="farmer" placeholder="पसलको नाम" required>
+<input name="location" placeholder="ठेगाना" required>
+<input name="phone" type="tel" pattern="[0-9]{10}" placeholder="फोन (१० अंक)" required>
+<input name="name" placeholder="सामानको नाम" required>
+<select name="category"><option>तरकारी</option><option>फलफूल</option><option>अन्नबाली</option><option>मसला</option><option>अन्य</option></select>
+<input name="price" type="number" min="1" placeholder="मूल्य (प्रति केजी)" required>
+<input name="quantity" type="number" min="1" placeholder="मात्रा (केजी)" required>
+<label>फोटो <input id="shopPhoto" type="file" accept="image/*"></label>
+<button class="order-go">प्रकाशित गर्नुहोस्</button>
+</form>
+<div id="shopList"></div>
+</section>
+
+<section class="shop-panel">
+
+        <h2>🛒 किसानका उत्पादनहरू</h2>
+
+        <div class="filter-area">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="🔍 उत्पादन वा किसानको नाम खोज्नुहोस्..."
+            >
+
+            <select id="categoryFilter">
+                <option value="">सबै प्रकार</option>
+                <option value="तरकारी">तरकारी</option>
+                <option value="फलफूल">फलफूल</option>
+                <option value="अन्नबाली">अन्नबाली</option>
+                <option value="मसला">मसला</option>
+                <option value="अन्य">अन्य</option>
+            </select>
+
+            <select id="sortFilter">
+                <option value="default">Default Sorting</option>
+                <option value="low">कम मूल्य पहिले</option>
+                <option value="high">धेरै मूल्य पहिले</option>
+                <option value="quantity">धेरै मात्रा पहिले</option>
+            </select>
+
+        </div>
+
+
+        <div class="market-grid" id="marketGrid">
+
+            <div class="empty-market">
+                <h2>🥬</h2>
+                <p>उत्पादन खोजिँदैछ...</p>
+            </div>
+
+        </div>
+
+        <p class="shop-note">
+            किसानले प्रकाशित गरेका Demo उत्पादनहरू यहाँ देखिन्छन्।
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <h2>🌱 FarmLinkNepal</h2>
+    <p>किसानको मेहनत, बजारको पहुँच।</p>
+    <p>© 2026 FarmLinkNepal</p>
+</footer>
+
+
+<script>
+// Cart: saved in this browser, order sent to each farmer on WhatsApp
+(function () {
+    const KEY = "farmlink_cart";
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+    function el(tag, cls, text) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+    }
+    function button(text, cls, fn) {
+        const b = el("button", cls, text);
+        b.type = "button";
+        b.addEventListener("click", fn);
+        return b;
+    }
+    const open = button("", "cart-open", function () { panel.hidden = false; draw(); });
+    const panel = el("div", "cart-panel");
+    panel.hidden = true;
+    const box = el("div", "cart-box");
+    const list = el("div");
+    const who = el("input"); who.placeholder = "तपाईंको नाम";
+    const where = el("input"); where.placeholder = "डेलिभरी ठेगाना";
+    box.append(button("बन्द गर्नुहोस् ✕", "cart-close", function () { panel.hidden = true; }),
+        el("h2", "", "🛒 मेरो कार्ट"), who, where, list);
+    panel.append(box);
+    document.body.append(open, panel);
+    function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
+        open.textContent = "🛒 कार्ट (" + cart.length + ")";
+    }
+    function order(phone, items) {
+        if (!who.value.trim() || !where.value.trim()) { alert("नाम र ठेगाना लेख्नुहोस्।"); return; }
+        let total = 0;
+        const lines = items.map(function (i) {
+            total += i.kg * i.price;
+            return i.name + ": " + i.kg + " केजी × रु. " + i.price;
+        });
+        const msg = "FarmLinkNepal अर्डर\n\n" + lines.join("\n") + "\n\nजम्मा: रु. " + total +
+            "\nनाम: " + who.value.trim() + "\nठेगाना: " + where.value.trim() +
+            "\nभुक्तानी: सामान पाएपछि नगद";
+        window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+    function draw() {
+        list.textContent = "";
+        if (!cart.length) { list.append(el("p", "", "कार्ट खाली छ। सामान थप्नुहोस्।")); return; }
+        const groups = {};
+        cart.forEach(function (i) { (groups[i.phone] = groups[i.phone] || []).push(i); });
+        Object.keys(groups).forEach(function (phone) {
+            const items = groups[phone];
+            list.append(el("h3", "", "👨‍🌾 " + items[0].farmer));
+            let total = 0;
+            items.forEach(function (i) {
+                total += i.kg * i.price;
+                const row = el("div", "cart-row");
+                row.append(el("span", "", i.name + " — " + i.kg + " केजी — रु. " + i.kg * i.price),
+                    button("हटाउनुहोस्", "cart-remove", function () {
+                        cart.splice(cart.indexOf(i), 1); save(); draw();
+                    }));
+                list.append(row);
+            });
+            list.append(el("p", "", "जम्मा: रु. " + total),
+                button("WhatsApp बाट अर्डर पठाउनुहोस्", "order-go", function () { order(phone, items); }));
+        });
+        list.append(el("p", "", "अर्डर पठाएपछि किसानको जवाफ कुर्नुहोस्।"));
+    }
+    window.cartControls = function (p) {
+        const wrap = el("div", "cart-controls");
+        const kg = el("input"); kg.type = "number"; kg.min = 1; kg.max = p.quantity; kg.value = 1;
+        kg.setAttribute("aria-label", "केजी");
+        function add() {
+            const n = Number(kg.value);
+            let phone = String(p.phone || "").replace(/\D/g, "");
+            if (phone.length === 10) phone = "977" + phone;
+            const old = cart.find(function (i) { return i.id === p.id; });
+            const sum = n + (old ? old.kg : 0);
+            if (!phone) { alert("किसानको नम्बर उपलब्ध छैन।"); return false; }
+            if (!Number.isInteger(n) || n < 1 || sum > Number(p.quantity)) {
+                alert("उपलब्ध मात्रा " + p.quantity + " केजी मात्र छ।"); return false;
+            }
+            if (old) old.kg = sum;
+            else cart.push({ id: p.id, name: p.name, farmer: p.farmer, phone: phone, price: Number(p.price), kg: n });
+            save();
+            return true;
+        }
+        wrap.append(kg,
+            button("कार्टमा हाल्नुहोस्", "cart-add", add),
+            button("अहिले किन्नुहोस्", "order-go", function () { if (add()) open.click(); }));
+        return wrap;
+    };
+    save();
+})();
+</script>
+<script>
+
+const STORAGE_KEY = "farmlink_farmer_products";
+
+let allProducts = [];
+
+
+function loadProducts() {
+
+    try {
+
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        allProducts = saved ? JSON.parse(saved) : [];
+
+        if (!Array.isArray(allProducts)) {
+            allProducts = [];
+        }
+
+    } catch(error) {
+
+        allProducts = [];
+
+    }
+
+    renderMarketplace();
+
+}
+
+
+function updateStatistics() {
+
+    document.getElementById("totalProducts").textContent =
+        allProducts.filter(p => Number(p.quantity) > 0).length;
+
+    const farmers = new Set(
+        allProducts.map(p => p.farmer)
+    );
+
+    document.getElementById("totalFarmers").textContent =
+        farmers.size;
+
+    const categories = new Set(
+        allProducts.map(p => p.category)
+    );
+
+    document.getElementById("totalCategories").textContent =
+        categories.size;
+
+}
+
+
+function renderMarketplace() {
+
+    updateStatistics();
+
+    const grid = document.getElementById("marketGrid");
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const category = document.getElementById("categoryFilter").value;
+
+    const sort = document.getElementById("sortFilter").value;
+
+
+    let filtered = allProducts.filter(function(p) {
+
+        const searchable = [
+            p.name,
+            p.farmer,
+            p.location,
+            p.category
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchable.includes(search);
+
+        const matchesCategory =
+            !category || p.category === category;
+
+        const available = Number(p.quantity) > 0;
+
+        return matchesSearch && matchesCategory && available;
+
+    });
+
+
+    if (sort === "low") {
+        filtered.sort((a,b) => Number(a.price) - Number(b.price));
+    }
+
+    if (sort === "high") {
+        filtered.sort((a,b) => Number(b.price) - Number(a.price));
+    }
+
+    if (sort === "quantity") {
+        filtered.sort((a,b) => Number(b.quantity) - Number(a.quantity));
+    }
+
+
+    grid.innerHTML = "";
+
+
+    if (filtered.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-market";
+
+        const icon = document.createElement("h2");
+        icon.textContent = "🥬";
+
+        const message = document.createElement("p");
+        message.textContent =
+            "माफ गर्नुहोस्! अहिले यो खोजीसँग मिल्ने उत्पादन भेटिएन।";
+
+        empty.append(icon,message);
+
+        grid.appendChild(empty);
+
+        return;
+
+    }
+
+
+    filtered.forEach(function(product) {
+
+        const card = document.createElement("article");
+        card.className = "market-card";
+
+
+        const image = document.createElement("img");
+
+        image.src = product.image || "tomato.jpg";
+
+        image.alt = product.name;
+        image.loading = "lazy";
+
+
+        const info = document.createElement("div");
+        info.className = "market-info";
+
+
+        const badge = document.createElement("span");
+        badge.className = "stock-badge";
+        badge.textContent = "● उपलब्ध";
+
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+
+        const farmer = document.createElement("p");
+        farmer.textContent = "👨‍🌾 किसान: " + product.farmer;
+
+
+        const location = document.createElement("p");
+        location.textContent = "📍 " + product.location;
+
+
+        const categoryText = document.createElement("p");
+        categoryText.textContent = "प्रकार: " + product.category;
+
+
+        const quantity = document.createElement("p");
+        quantity.textContent =
+            "📦 उपलब्ध मात्रा: " + product.quantity + " केजी";
+
+
+        const price = document.createElement("div");
+        price.className = "market-price";
+        price.textContent = "रु. " + product.price + " / केजी";
+
+
+        const contact = document.createElement("button");
+        contact.className = "contact-btn";
+        contact.textContent = "📞 किसानलाई सम्पर्क गर्नुहोस्";
+
+
+        contact.addEventListener("click", function() {
+
+            const phone = String(product.phone || "");
+
+            if (!/^(\+977)?[0-9]{10,}$/.test(phone)) {
+                alert("किसानको सम्पर्क नम्बर उपलब्ध छैन।");
+                return;
+            }
+
+            const cleanPhone = phone.startsWith("+")
+                ? phone
+                : "+977" + phone;
+
+            const message =
+                "नमस्कार, मैले FarmLinkNepal मा तपाईंको " +
+                product.name +
+                " देखेँ। मलाई यो उत्पादन चाहिएको छ। मूल्य र उपलब्धताबारे जानकारी दिनुहोस्।";
+
+            const whatsappURL =
+                "https://wa.me/" +
+                cleanPhone.replace(/\D/g,"") +
+                "?text=" + encodeURIComponent(message);
+
+            window.open(whatsappURL, "_blank");
+
+        });
+
+
+        const description = document.createElement("p");
+        description.className = "market-description";
+
+        description.textContent =
+            product.description || "थप विवरण उपलब्ध छैन।";
+
+
+        info.append(
+            badge,
+            name,
+            farmer,
+            location,
+            categoryText,
+            quantity,
+            price,
+            description,
+            contact,
+            cartControls(product)
+        );
+
+
+        card.append(image,info);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+// SEARCH AND FILTER
+
+document.getElementById("searchInput")
+    .addEventListener("input",renderMarketplace);
+
+document.getElementById("categoryFilter")
+    .addEventListener("change",renderMarketplace);
+
+document.getElementById("sortFilter")
+    .addEventListener("change",renderMarketplace);
+
+
+// REFRESH DATA WHEN RETURNING TO PAGE
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === STORAGE_KEY) {
+        loadProducts();
+    }
+
+});
+
+window.addEventListener("focus",loadProducts);
+
+loadProducts();
+
+</script>
+
+
+<script>
+// 2D cartoon guide for shopkeeper and customer pages
+(function () {
+    const type = document.body.dataset.guide;
+    const shop = type === "shopkeeper";
+    const tips = shop ? [
+        "नमस्ते! म पसले साथी। किसानका ताजा सामान कसरी खोज्ने, म देखाउँछु।",
+        "खोज बाकसमा सामान वा किसानको नाम लेख्नुहोस्।",
+        "प्रकार र मूल्य अनुसार छानेर तुलना गर्नुहोस्।",
+        "मन परेपछि सम्पर्क बटन थिच्नुहोस्, WhatsApp खुल्छ।"
+    ] : [
+        "नमस्ते! म ग्राहक साथी। आउनुस्, ताजा तरकारी किनौँ!",
+        "सामान, किसान वा ठाउँको नाम लेखेर खोज्नुहोस्।",
+        "कति केजी चाहिन्छ, लेख्नुहोस्।",
+        "अर्डर बटनले किसानलाई WhatsApp सन्देश तयार गर्छ।"
+    ];
+    const hat = shop
+        ? '<path d="M32 40 Q38 10 66 12 Q86 16 88 40Z" fill="#c7254e"/><path d="M40 30l8-8 8 8 8-8 8 8 8-6" stroke="#fff" stroke-width="3" fill="none"/>'
+        : '<path d="M30 62 Q22 14 60 16 Q98 14 90 62 Q86 36 60 34 Q34 36 30 62Z" fill="#2b1b17"/><circle cx="84" cy="30" r="8" fill="#f4a51c"/>';
+    const extra = shop
+        ? '<path d="M42 100h36v50H42z" fill="#f4a51c"/><path d="M50 118h20v12H50z" fill="#fff3d6"/><path d="M50 71q10-6 20 0" stroke="#2b1b17" stroke-width="4" fill="none"/>'
+        : '<path d="M82 112q10-18 20 0" stroke="#31206b" stroke-width="4" fill="none"/><circle cx="86" cy="110" r="8" fill="#d63c2f"/><circle cx="99" cy="109" r="8" fill="#4f9d3a"/><path d="M76 112h32l-5 34H81z" fill="#f4a51c"/>';
+    const box = document.createElement("div");
+    box.className = "guide";
+    box.innerHTML = '<svg viewBox="0 0 120 150" role="img" aria-label="Cartoon guide">' +
+        '<path d="M26 150 Q26 88 60 88 Q94 88 94 150Z" fill="' + (shop ? "#0b6e75" : "#c7254e") + '"/>' +
+        '<circle cx="60" cy="56" r="30" fill="#f2bd94"/>' + hat +
+        '<g class="eyes" fill="#231d3d"><circle cx="50" cy="54" r="4"/><circle cx="70" cy="54" r="4"/></g>' +
+        '<path d="M50 72q10 9 20 0" stroke="#8f1736" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        extra + '</svg><div class="bubble"><p aria-live="polite"></p><button type="button">अर्को कुरा</button></div>';
+    const text = box.querySelector("p");
+    let i = 0;
+    text.textContent = tips[0];
+    box.querySelector("button").addEventListener("click", function () {
+        i = (i + 1) % tips.length;
+        text.textContent = tips[i];
+    });
+    document.querySelector("main > section").after(box);
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script>
+(function () {
+    const KEY = "farmlink_shop_products", form = document.getElementById("shopForm"), list = document.getElementById("shopList");
+    let items = [], photo = "";
+    try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+    function save(next) {
+        try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) { alert("Storage भरियो। सानो फोटो राख्नुहोस्।"); return false; }
+        items = next; draw(); return true;
+    }
+    function draw() {
+        list.textContent = "";
+        items.forEach(function (p) {
+            const row = document.createElement("div"); row.className = "cart-row";
+            const t = document.createElement("span"); t.textContent = p.name + " — रु. " + p.price + " — " + p.quantity + " केजी";
+            const b = document.createElement("button"); b.type = "button"; b.className = "cart-remove"; b.textContent = "हटाउनुहोस्";
+            b.onclick = function () { save(items.filter(x => x.id !== p.id)); };
+            row.append(t, b); list.append(row);
+        });
+    }
+    document.getElementById("shopPhoto").onchange = function () {
+        photo = "";
+        if (!this.files[0]) return;
+        const url = URL.createObjectURL(this.files[0]), img = new Image();
+        img.onload = function () {
+            const k = Math.min(1, 600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+            c.width = img.width * k; c.height = img.height * k;
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            photo = c.toDataURL("image/jpeg", 0.7); URL.revokeObjectURL(url);
+        };
+        img.src = url;
+    };
+    form.onsubmit = function (e) {
+        e.preventDefault();
+        const p = Object.fromEntries(new FormData(form));
+        Object.assign(p, { id: Date.now(), seller: "shop", image: photo, price: Number(p.price), quantity: Number(p.quantity) });
+        if (save([p].concat(items))) { form.reset(); photo = ""; alert("सामान प्रकाशित भयो। Home page मा हेर्नुहोस्।"); }
+    };
+    draw();
+})();
+</script>
+<script>
+// Phone: accept Nepali digits, spaces and hyphens
+document.addEventListener("input", function (e) {
+    if (e.target.type !== "tel") return;
+    e.target.value = e.target.value.replace(/[०-९]/g, d => "०१२३४५६७८९".indexOf(d)).replace(/[^0-9+]/g, "");
+});
+</script>
+</body>
+</html>

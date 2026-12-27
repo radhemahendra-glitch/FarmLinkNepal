@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - FarmLinkNepal</title>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Noto Sans Devanagari", sans-serif;
+    background: #fffaf2;
+    color: #231d3d;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #0b6e75;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #c7254e;
+}
+
+.nav-btn, .primary-btn {
+    background: #0b6e75;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: #fff3d6;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.tag {
+    color: #0b6e75;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.3;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #0b6e75;
+}
+
+.hero-content > p {
+    color: #66736a;
+    max-width: 520px;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primary-btn {
+    display: inline-block;
+}
+
+.secondary-btn {
+    padding: 11px 20px;
+    border: 1px solid #0b6e75;
+    border-radius: 7px;
+    color: #0b6e75;
+    font-weight: bold;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 480px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 35px;
+}
+
+.stats h2 {
+    font-size: 25px;
+}
+
+.stats p {
+    color: #66736a;
+    font-size: 14px;
+}
+
+/* SECTIONS */
+
+.section, .join-section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading span {
+    color: #0b6e75;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #778078;
+}
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.available {
+    color: #0b6e75;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product-info h3 {
+    margin: 10px 0 4px;
+}
+
+.product-info p {
+    color: #888;
+    font-size: 14px;
+}
+
+.product-info h2 {
+    color: #0b6e75;
+    margin: 12px 0;
+}
+
+.product-info small {
+    font-size: 13px;
+    color: #888;
+}
+
+.product-btn {
+    display: block;
+    text-align: center;
+    background: #e0f4f3;
+    color: #0b6e75;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.product-btn:hover {
+    background: #0b6e75;
+    color: white;
+}
+
+.demo-note {
+    text-align: center;
+    margin-top: 20px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* ROLE CARDS */
+
+.join-section {
+    background: #fff3d6;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.role-card {
+    padding: 30px 20px;
+    text-align: center;
+    background: white;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+}
+
+.role-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.role-card h3 {
+    margin-bottom: 10px;
+}
+
+.role-card p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.role-card strong {
+    color: #0b6e75;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 15px;
+    background: #241852;
+    color: white;
+    text-align: center;
+}
+
+footer h2 {
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #d9d2f0;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons, .stats {
+        justify-content: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .product-grid, .role-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-btn {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .hero, .section, .join-section {
+        padding: 45px 5%;
+    }
+
+    .hero-image img {
+        height: 240px;
+    }
+
+    .product-grid, .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* Low-end devices, accessibility */
+input, select, textarea { font: inherit; font-size: 16px; max-width: 100%; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid #e59b00; outline-offset: 2px; }
+@media (max-width: 550px) { .navbar { position: static; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Colour accents */
+.navbar { border-bottom: 4px solid #f4a51c; }
+.nav-btn, .primary-btn, .submit-btn { background: #c7254e; }
+.role-card { border-top: 6px solid #0b6e75; }
+.role-card:nth-child(2) { border-top-color: #c7254e; }
+.role-card:nth-child(3) { border-top-color: #f4a51c; }
+.customer-stat, .shop-stat { border-left: 6px solid #f4a51c; }
+/* Cartoon guide */
+.guide { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 30px; }
+.guide svg { width: 130px; flex: none; }
+.bubble { background: #fff; border: 3px solid #31206b; border-radius: 18px 18px 18px 2px; padding: 14px 18px; flex: 1; max-width: 520px; }
+.bubble button { margin-top: 10px; padding: 9px 18px; border: 0; border-radius: 20px; background: #f4a51c; color: #231d3d; font-weight: bold; cursor: pointer; }
+.eyes { animation: blink 4s infinite; transform-origin: 60px 54px; }
+@keyframes blink { 96% { transform: scaleY(.1); } }
+@media (max-width: 550px) { .guide svg { width: 90px; } }
+@media (prefers-reduced-motion: reduce) { .eyes { animation: none; } }
+/* Cart */
+.cart-open { position: fixed; right: 16px; bottom: 16px; z-index: 200; }
+.cart-open, .cart-add, .order-go, .cart-close, .cart-remove { border: 0; border-radius: 8px; padding: 10px 14px; font-weight: bold; cursor: pointer; }
+.cart-open, .cart-add { background: #f4a51c; color: #231d3d; }
+.order-go { background: #c7254e; color: #fff; }
+.cart-controls { display: grid; gap: 8px; margin-top: 10px; }
+.cart-controls input, .cart-box input { width: 100%; padding: 10px; border: 1px solid #bbb; border-radius: 8px; margin-bottom: 8px; }
+.cart-panel { position: fixed; inset: 0; background: #0008; z-index: 300; overflow: auto; padding: 16px; }
+.cart-panel[hidden] { display: none; }
+.cart-box { background: #fffaf2; max-width: 500px; margin: auto; padding: 20px; border-radius: 14px; }
+.cart-row { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0; }
+footer { padding-bottom: 80px; }
+
+/* App-style navigation and polish */
+body{background:linear-gradient(180deg,#fff3d6,#fffaf2 420px);min-height:100vh}
+.navbar{background:#31206b;color:#fff;border-bottom:4px solid #f4a51c;padding:10px 4%;gap:10px;flex-wrap:wrap;position:static;box-shadow:none;min-height:0}
+.navbar .logo{color:#fff}
+.navbar nav{order:3;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.navbar nav a{padding:9px 14px;border-radius:30px;background:#ffffff1f;color:#fff;font-size:14px}
+.navbar nav a:hover,.navbar nav a[aria-current]{background:#f4a51c;color:#231d3d}
+.back{border:2px solid #fff;background:none;color:#fff;border-radius:30px;padding:7px 14px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(130deg,#fff3d6,#ffe0e8 55%,#d9f3f1)}
+.panel,.shop-panel,.customer-search,.product-card,.customer-card,.market-card{border:2px solid #eadfc4;border-radius:16px}
+button,.primary-btn,.secondary-btn{min-height:44px}
+</style>
+
+    <style>
+        .products-container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .products-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .products-header h1 {
+            color: #31206b;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.09);
+            border: 1px solid #eee;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-info h3 {
+            color: #31206b;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            margin: 7px 0;
+            color: #555;
+        }
+
+        .product-price {
+            color: #0b6e75 !important;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .contact-btn {
+            display: block;
+            background: #0b6e75;
+            color: white;
+            padding: 11px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-top: 13px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 15px;
+            background: #fff3d6;
+            border-radius: 10px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+    </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6e75">
+<link rel="icon" href="logo.png">
+<style>.navbar nav{display:flex}</style>
+</head>
+
+<body>
+
+<header class="navbar"><button type="button" class="back" onclick="history.length>1?history.back():location.href='index.html'">← पछाडि</button><a href="index.html" class="logo">🌱 FarmLinkNepal</a><nav><a href="index.html">🏠 Home</a><a href="products.html" aria-current="page">🥬 Products</a><a href="farmer.html">👨‍🌾 Farmer</a><a href="shopkeeper.html">🏪 Shopkeeper</a><a href="customer.html">🛒 Customer</a></nav></header>
+
+<main class="products-container">
+
+    <div class="products-header">
+        <h1>FarmLinkNepal Products</h1>
+        <p>नेपालका किसानबाट ताजा कृषि उत्पादन खोज्नुहोस्।</p>
+    </div>
+
+    <div class="filters">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="उत्पादन वा स्थान खोज्नुहोस्..."
+        >
+
+        <select id="categoryFilter">
+            <option value="">सबै Category</option>
+            <option value="तरकारी">तरकारी</option>
+            <option value="फलफूल">फलफूल</option>
+            <option value="अन्नबाली">अन्नबाली</option>
+            <option value="मसला">मसला</option>
+            <option value="अन्य">अन्य</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="default">Default Sorting</option>
+            <option value="low">मूल्य: कमदेखि धेरै</option>
+            <option value="high">मूल्य: धेरैदेखि कम</option>
+            <option value="quantity">धेरै परिमाण पहिले</option>
+        </select>
+    </div>
+
+    <div id="productCount"></div>
+
+    <div class="products-grid" id="productsGrid">
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 FarmLinkNepal | Connecting Farmers and Buyers</p>
+</footer>
+
+<script>
+const STORAGE_KEY = "farmlink_farmer_products";
+
+const grid = document.getElementById("productsGrid");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortFilter = document.getElementById("sortFilter");
+const productCount = document.getElementById("productCount");
+
+function getProducts() {
+    try {
+        return (JSON.parse(localStorage.getItem("farmlink_shop_products")) || []).concat(JSON.parse(localStorage.getItem(STORAGE_KEY)) || []);
+    } catch (error) {
+        return [];
+    }
+}
+
+function displayProducts() {
+    let products = getProducts();
+
+    const search = searchInput.value.toLowerCase().trim();
+    const category = categoryFilter.value;
+    const sorting = sortFilter.value;
+
+    products = products.filter(function(product) {
+        const name = (product.name || "").toLowerCase();
+        const location = (product.location || "").toLowerCase();
+
+        const matchesSearch =
+            name.includes(search) || location.includes(search);
+
+        const matchesCategory =
+            !category || product.category === category;
+
+        return matchesSearch && matchesCategory && Number(product.quantity) > 0;
+    });
+
+    if (sorting === "low") {
+        products.sort((a, b) =>
+            Number(a.price) - Number(b.price)
+        );
+    }
+
+    if (sorting === "high") {
+        products.sort((a, b) =>
+            Number(b.price) - Number(a.price)
+        );
+    }
+
+    if (sorting === "quantity") {
+        products.sort((a, b) =>
+            Number(b.quantity) - Number(a.quantity)
+        );
+    }
+
+    grid.innerHTML = "";
+    productCount.textContent = "कुल उत्पादन: " + products.length;
+
+    if (products.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-message">
+                <h3>कुनै उत्पादन भेटिएन।</h3>
+                <p>किसानले उत्पादन थपेपछि यहाँ देखिनेछ।</p>
+            </div>
+        `;
+        return;
+    }
+
+    products.forEach(function(product) {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const image = document.createElement("img");
+        image.alt = product.name || "कृषि उत्पादन";
+        image.loading = "lazy";
+        image.src = product.image || "tomato.jpg";
+        image.onerror = function() {
+            this.onerror = null;
+            this.src = "logo.png";
+        };
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name || "नाम उपलब्ध छैन";
+
+        const price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = "रु. " + (product.price || 0) + " / kg";
+
+        const location = document.createElement("p");
+        location.textContent = "📍 " + (product.location || "स्थान उपलब्ध छैन");
+
+        const quantity = document.createElement("p");
+        quantity.textContent = "उपलब्ध: " + (product.quantity || 0) + " kg";
+
+        const farmer = document.createElement("p");
+        farmer.textContent = (product.seller === "shop" ? "पसल: " : "किसान: ") + (product.farmer || "नाम उपलब्ध छैन");
+
+        const contact = document.createElement("a");
+        contact.className = "contact-btn";
+        contact.textContent = "किसानसँग सम्पर्क";
+
+        let phone = String(product.phone || "").replace(/\D/g, "");
+        if (phone.length === 10) phone = "977" + phone;
+        if (phone) {
+            contact.href = "https://wa.me/" + phone;
+            contact.target = "_blank";
+            contact.rel = "noopener noreferrer";
+        } else {
+            contact.href = "javascript:void(0)";
+            contact.addEventListener("click", function() {
+                alert("किसानको सम्पर्क नम्बर उपलब्ध छैन।");
+            });
+        }
+
+        info.appendChild(title);
+        info.appendChild(price);
+        info.appendChild(location);
+        info.appendChild(quantity);
+        info.appendChild(farmer);
+        info.appendChild(contact);
+
+        card.appendChild(image);
+        card.appendChild(info);
+
+        grid.appendChild(card);
+    });
+}
+
+searchInput.addEventListener("input", displayProducts);
+categoryFilter.addEventListener("change", displayProducts);
+sortFilter.addEventListener("change", displayProducts);
+
+window.addEventListener("storage", displayProducts);
+window.addEventListener("focus", displayProducts);
+
+displayProducts();
+</script>
+
+
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+</body>
+</html>
